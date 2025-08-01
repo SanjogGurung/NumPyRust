@@ -27,3 +27,24 @@ impl Matrix {
         self.data[row * self.cols + col] = value;
     }
 }
+
+
+use std::ops::Add;
+
+impl Add for Matrix {
+    type Output = Matrix;
+
+    fn add(self, rhs: Matrix) -> Matrix {
+        assert_eq!(self.rows, rhs.rows);
+        assert_eq!(self.cols, rhs.cols);
+
+        let data = self
+            .data
+            .iter()
+            .zip(rhs.data.iter())
+            .map(|(a, b)| a + b)
+            .collect();
+
+        Matrix::new(self.rows, self.cols, data)
+    }
+}
