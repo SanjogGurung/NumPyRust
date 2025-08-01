@@ -48,3 +48,28 @@ impl Add for Matrix {
         Matrix::new(self.rows, self.cols, data)
     }
 }
+
+use std::ops::Mul;
+
+impl Mul for Matrix {
+    type Output = Matrix;
+
+    fn mul(self, rhs: Matrix) -> Matrix {
+        assert_eq!(self.cols, rhs.rows);
+
+        let mut result = Matrix::zeros(self.rows, rhs.cols);
+
+        for i in 0..self.rows {
+            for j in 0..rhs.cols {
+                let mut sum = 0.0;
+                for k in 0..self.cols {
+                    sum += self.get(i, k) * rhs.get(k, j);
+                }
+                result.set(i, j, sum);
+            }
+        }
+
+        result
+    }
+}
+
