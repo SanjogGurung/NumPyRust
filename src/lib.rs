@@ -18,4 +18,12 @@ impl Matrix {
             data: vec![0.0; rows * cols],
         }
     }
+
+    pub fn get(&self, row: usize, col: usize) -> f64 {
+        self.data[row * self.cols + col]
+    }
+
+    pub fn set(&mut self, row: usize, col: usize, value: f64) {
+        self.data[row * self.cols + col] = value;
+    }
 }
